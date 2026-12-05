@@ -24,6 +24,10 @@ Heaviest first. Each set goes as hard as you can, up to 10 reps. A three-day pus
 - **Something to beat.** Each exercise shows its volume (kg × reps, added up over the sets) against last time, a "New best set" note when a set beats your previous best (compared by estimated one-rep max), and its recent history. The home page sums up the last session.
 - **Saved on the phone, synced to MongoDB.** Each set is written to the phone the moment you tick it, then synced in the background (after a 2-second pause, when the app comes back to the front, and when you're back online). The server merges rather than overwrites, so a phone and a laptop can't wipe each other's sets. **Save backup** and **Restore backup** on the home page are a fallback.
 
+## iPhone app
+
+`mobile/` is the native iPhone app (Expo). It shares this repo's program, progression, logging and sync code, and adds the rest timer in the Dynamic Island and on the Lock Screen, plus a "Rest over" notification. It syncs to the same database. See [mobile/README.md](mobile/README.md) to build it and install it with TestFlight.
+
 ## Develop
 
 ```bash

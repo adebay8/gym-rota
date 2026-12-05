@@ -12,10 +12,10 @@ function failure(status: number): SyncResult {
   return { ok: false, state: SYNC_STATES.ERROR };
 }
 
-async function call(key: string, init: RequestInit): Promise<SyncResult> {
+async function call(key: string, init: RequestInit, baseUrl: string): Promise<SyncResult> {
   let response: Response;
   try {
-    response = await fetch(SYNC_PATH, { ...init, headers: { ...init.headers, authorization: `Bearer ${key}` }, cache: 'no-store' });
+    response = await fetch(`${baseUrl}${SYNC_PATH}`, { ...init, headers: { ...init.headers, authorization: `Bearer ${key}` }, cache: 'no-store' });
   } catch {
     return { ok: false, state: SYNC_STATES.OFFLINE };
   }
@@ -26,14 +26,14 @@ async function call(key: string, init: RequestInit): Promise<SyncResult> {
   return { ok: true, progress: raw === null ? null : ProgressHelpers.fromUnknown(raw) };
 }
 
-/** Talks to /api/progress. */
+/** Talks to /api/progress. The website calls it on its own origin; the phone app passes the site's address as baseUrl. */
 export class SyncClient {
   /** Sends this phone's copy; gets back the merged copy the database now holds. */
-  static push(key: string, progress: Progress): Promise<SyncResult> {
-    return call(key, { method: 'PUT', headers: { 'content-type': 'application/json' }, body: JSON.stringify(progress) });
+  static push(key: string, progress: Progress, baseUrl = ''): Promise<SyncResult> {
+    return call(key, { method: 'PUT', headers: { 'content-type': 'application/json' }, body: JSON.stringify(progress) }, baseUrl);
   }
 
-  static pull(key: string): Promise<SyncResult> {
-    return call(key, { method: 'GET' });
+  static pull(key: string, baseUrl = ''): Promise<SyncResult> {
+    return call(key, { method: 'GET' }, baseUrl);
   }
 }
