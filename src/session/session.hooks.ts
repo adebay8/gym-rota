@@ -8,6 +8,7 @@ import { ProgressHelpers } from '../progress/progress.helpers.ts';
 import { useProgress } from '../progress/progress.store.ts';
 import type { Effort, Progress, SetEntry } from '../progress/progress.types.ts';
 import { SetEntryHelpers } from '../progress/set-entry.helpers.ts';
+import { primeRestSound } from './rest-sound.ts';
 import { SessionHelpers } from './session.helpers.ts';
 
 export interface DaySession {
@@ -43,6 +44,7 @@ export function useDaySession(dayId: DayId): DaySession {
   };
 
   const toggleSet = (exercise: Exercise, setIndex: number): void => {
+    primeRestSound();
     update((current) => {
       const address = { dayId, exerciseId: exercise.id, setIndex };
       const key = ProgressHelpers.setKey(exercise.id, setIndex);

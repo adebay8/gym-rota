@@ -23,6 +23,8 @@ import { RestTimer } from './rest-timer.tsx';
 import { SessionHelpers } from './session.helpers.ts';
 import { useDaySession } from './session.hooks.ts';
 import { SetRow } from './set-row.tsx';
+import { useRememberScreen } from './last-screen.ts';
+import { TopBar } from './top-bar.tsx';
 import { useWakeLock } from './wake-lock.hooks.ts';
 
 const PRIMARY_LINK = 'inline-flex min-h-11 w-full items-center justify-center rounded-pill border border-action bg-action px-[18px] text-label text-on-action hover:opacity-90';
@@ -36,6 +38,7 @@ export function ExerciseView({ dayId, exerciseId }: { readonly dayId: DayId; rea
   const [isConfirmingFinish, setIsConfirmingFinish] = useState(false);
   const [howChoice, setHowChoice] = useState<boolean | null>(null);
   useWakeLock();
+  useRememberScreen(`/day/${dayId}/${exerciseId}/`);
   if (!exercise) throw new Error(`No exercise ${exerciseId} on day ${dayId}`);
 
   const position = day.exercises.indexOf(exercise) + 1;
@@ -55,8 +58,8 @@ export function ExerciseView({ dayId, exerciseId }: { readonly dayId: DayId; rea
   const isHowOpen = howChoice ?? (progress !== null && pastLogs.length === 0);
 
   return (
-    <main className="mx-auto flex min-h-dvh max-w-[640px] flex-col gap-6 px-4 pt-[max(16px,env(safe-area-inset-top))] pb-[calc(env(safe-area-inset-bottom)+200px)] sm:px-6">
-      <nav>
+    <main className="mx-auto flex min-h-dvh max-w-[640px] flex-col gap-6 px-4 pb-[calc(env(safe-area-inset-bottom)+200px)] sm:px-6">
+      <TopBar>
         <Link href={`/day/${dayId}/`} className="-ml-2 inline-flex min-h-11 items-center gap-1 px-2 text-label text-muted hover:text-ink">
           <ChevronLeft size={20} strokeWidth={1.5} aria-hidden="true" />
           <Swatch stratum={day.stratum} />
@@ -64,7 +67,7 @@ export function ExerciseView({ dayId, exerciseId }: { readonly dayId: DayId; rea
             Day {day.id} · {day.name}
           </span>
         </Link>
-      </nav>
+      </TopBar>
 
       <header className="flex flex-col gap-1">
         <span className="text-caption text-faint">

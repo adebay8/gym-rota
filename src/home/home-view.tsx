@@ -2,6 +2,8 @@
 
 import { ChevronRight } from 'lucide-react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import { useEffect } from 'react';
 import type React from 'react';
 
 import { PROGRAM } from '../program/program.data.ts';
@@ -12,6 +14,7 @@ import { Layer, Rows } from '../strata/components/layer.tsx';
 import { StateMark } from '../strata/components/state-mark.tsx';
 import { Swatch } from '../strata/components/swatch.tsx';
 import { cn } from '../strata/class-names.helpers.ts';
+import { takeScreenToResume } from '../session/last-screen.ts';
 import { BackupControls } from './backup-controls.tsx';
 import { LastSession } from './last-session.tsx';
 
@@ -27,6 +30,16 @@ const TRAINING_RULES = [
 
 export function HomeView(): React.JSX.Element {
   const [progress] = useProgress();
+  const router = useRouter();
+  const hasLoaded = progress !== null;
+  const hasOpenSession = Boolean(progress?.session && progress.session.ticked.length > 0);
+
+  // iOS restarts the installed app at this page; if you were mid-workout, go back to the screen you were on.
+  useEffect(() => {
+    if (!hasLoaded) return;
+    const path = takeScreenToResume(hasOpenSession);
+    if (path) router.replace(path);
+  }, [hasLoaded, hasOpenSession, router]);
   const now = new Date();
   const openSession = progress?.session && progress.session.ticked.length > 0 ? progress.session : null;
   const focusDayId = openSession?.dayId ?? progress?.nextDayId ?? 1;
@@ -34,7 +47,7 @@ export function HomeView(): React.JSX.Element {
   const lastSession = progress?.history[0];
 
   return (
-    <main className="mx-auto flex min-h-dvh max-w-[640px] flex-col gap-10 px-4 pt-[max(24px,env(safe-area-inset-top))] pb-[max(32px,env(safe-area-inset-bottom))] sm:px-6">
+    <main className="mx-auto flex min-h-dvh max-w-[640px] flex-col gap-10 px-4 pt-[calc(env(safe-area-inset-top)+24px)] pb-[max(32px,env(safe-area-inset-bottom))] sm:px-6">
       <span className="font-display text-title">Rota</span>
 
       <section aria-labelledby="next-heading" className={cn('flex flex-col gap-4', progress === null && 'invisible')}>

@@ -19,6 +19,8 @@ import { FinishDialog } from './finish-dialog.tsx';
 import { RestTimer } from './rest-timer.tsx';
 import { SessionHelpers } from './session.helpers.ts';
 import { useDaySession } from './session.hooks.ts';
+import { useRememberScreen } from './last-screen.ts';
+import { TopBar } from './top-bar.tsx';
 import { useWakeLock } from './wake-lock.hooks.ts';
 import { WarmupRow } from './warmup-row.tsx';
 
@@ -31,6 +33,7 @@ export function DayView({ dayId }: { readonly dayId: DayId }): React.JSX.Element
   const { day, progress, ticked } = session;
   const [isConfirmingFinish, setIsConfirmingFinish] = useState(false);
   useWakeLock();
+  useRememberScreen(`/day/${dayId}/`);
 
   const allKeys = SessionHelpers.allKeys(day);
   const tickedCount = SessionHelpers.countTicked(allKeys, ticked);
@@ -42,13 +45,13 @@ export function DayView({ dayId }: { readonly dayId: DayId }): React.JSX.Element
   const volumeToday = progress?.session?.dayId === dayId ? ProgressHelpers.sessionSummary(progress, progress.session.startedAt).volumeKg : 0;
 
   return (
-    <main className="mx-auto flex min-h-dvh max-w-[640px] flex-col gap-8 px-4 pt-[max(16px,env(safe-area-inset-top))] pb-[calc(env(safe-area-inset-bottom)+180px)] sm:px-6">
-      <nav>
+    <main className="mx-auto flex min-h-dvh max-w-[640px] flex-col gap-8 px-4 pb-[calc(env(safe-area-inset-bottom)+180px)] sm:px-6">
+      <TopBar>
         <Link href="/" className="-ml-2 inline-flex min-h-11 items-center gap-1 px-2 text-label text-muted hover:text-ink">
           <ChevronLeft size={20} strokeWidth={1.5} aria-hidden="true" />
           All days
         </Link>
-      </nav>
+      </TopBar>
 
       <header className="flex flex-col gap-2">
         <span className="inline-flex items-center gap-2 text-label text-muted">

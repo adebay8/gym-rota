@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import type React from 'react';
 
 import { SyncAgent } from '../sync/sync-agent.tsx';
+import { StatusBarBackdrop } from './status-bar-backdrop.tsx';
 
 import './globals.css';
 
@@ -11,6 +12,8 @@ export const metadata: Metadata = {
   manifest: '/manifest.webmanifest',
   icons: { icon: '/icon.svg', apple: '/apple-touch-icon.png' },
   appleWebApp: { capable: true, title: 'Rota', statusBarStyle: 'black-translucent' },
+  // Older iOS versions only honour the apple- prefixed tag for opening full screen.
+  other: { 'apple-mobile-web-app-capable': 'yes' },
 };
 
 export const viewport: Viewport = {
@@ -33,6 +36,7 @@ export default function RootLayout({ children }: { readonly children: React.Reac
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>
       <body>
+        <StatusBarBackdrop />
         {children}
         <SyncAgent />
       </body>
