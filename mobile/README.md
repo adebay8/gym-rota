@@ -20,7 +20,14 @@ Your log syncs with the website through the same `/api/progress` route and Mongo
 - Only costly actions are confirmed: finishing a day with sets left.
 - Status is a mark plus a word (Strata), never colour alone. Light and Dark follow the phone.
 
-## Get it on your iPhone
+## Get it on your iPhone for free (no TestFlight, no $99)
+
+A free Apple ID can sign the app for your own phone. The catch: it stops opening after 7 days, so you reinstall it weekly (AltStore can renew it automatically over Wi-Fi). The app doesn't ask for push permission, so a free account can sign it.
+
+- **With a Mac:** `cd mobile && npm install && npx expo run:ios --device --configuration Release` with the iPhone plugged in. Xcode asks you to pick your Apple ID as the team. On the phone: Settings → General → VPN & Device Management → trust your Apple ID, and turn on Developer Mode (Settings → Privacy & Security).
+- **Without a Mac:** GitHub builds `Rota.ipa` on every push (Actions → **iOS app** → latest run → Artifacts). Unzip the download, then install the `.ipa` with [Sideloadly](https://sideloadly.io) or [AltStore](https://altstore.io) using your Apple ID, and trust it on the phone as above.
+
+## Get it on your iPhone with TestFlight
 
 You need a Mac? **No.** Expo builds the app in the cloud.
 

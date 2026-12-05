@@ -20,6 +20,7 @@
       "package": "com.adebay8.rota"
     },
     "plugins": [
+      "./plugins/without-push-entitlement.js",
       "expo-router",
       "expo-status-bar",
       "expo-secure-store",
